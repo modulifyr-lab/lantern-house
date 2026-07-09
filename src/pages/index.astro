@@ -1,0 +1,235 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const stats = [
+  { to: 12, suffix: "", label: "Rooms, no two alike" },
+  { to: 1, suffix: "", label: "Dining room, open nightly" },
+  { to: 47, suffix: "", label: "Miles of shoreline trail" },
+  { to: 6, suffix: "", label: "Courses, tasting menu" },
+];
+
+const narrative = [
+  {
+    ambient: "0.1",
+    eyebrow: "Morning",
+    title: "Rooms & Suites",
+    copy: "Twelve rooms facing either the water or the pines. Wood floors, deep tubs, a window seat in every one. Coffee arrives before you ask for it.",
+    href: "/rooms",
+    cta: "See the rooms",
+  },
+  {
+    ambient: "0.4",
+    eyebrow: "Evening",
+    title: "The Dining Room",
+    copy: "A six-course tasting menu that changes with what the boats bring in. Open to house guests and the rest of the shoreline, every night but Tuesday.",
+    href: "/restaurant",
+    cta: "View the restaurant",
+  },
+  {
+    ambient: "0.75",
+    eyebrow: "Night",
+    title: "The Bar & Dock",
+    copy: "Low light, a short list of very good drinks, and a dock that stretches out over the water. Best after nine.",
+    href: "/bar",
+    cta: "Meet the bar",
+  },
+  {
+    ambient: "1",
+    eyebrow: "Any hour",
+    title: "Spa & Wellness",
+    copy: "A single treatment room, a sauna built into the old boat shed, and a cold plunge that guests either love or avoid entirely.",
+    href: "/spa",
+    cta: "Explore the spa",
+  },
+];
+---
+
+<Layout
+  title="A House on the Water"
+  description="Lantern House is a twelve-room hotel and restaurant on the eastern shore, open for residents and neighbors alike."
+>
+  <div id="ambient-root" class="relative">
+    <div id="ambient-backdrop" class="pointer-events-none fixed inset-0 -z-10"></div>
+
+    <!-- HERO -->
+    <section class="relative flex min-h-[100svh] items-end overflow-hidden" data-ambient="0">
+      <div class="absolute inset-0" data-parallax="0.15">
+        <svg
+          class="absolute bottom-0 left-0 h-[55%] w-full text-ink-soft opacity-80"
+          viewBox="0 0 1440 400"
+          preserveAspectRatio="none"
+          fill="currentColor"
+        >
+          <path d="M0 400V180L120 120L260 200L420 90L600 210L760 140L940 230L1120 110L1300 200L1440 150V400H0Z"></path>
+        </svg>
+        <svg
+          class="absolute bottom-0 left-0 h-[38%] w-full text-ink opacity-95"
+          viewBox="0 0 1440 260"
+          preserveAspectRatio="none"
+          fill="currentColor"
+        >
+          <path d="M0 260V140L180 90L340 160L520 60L720 150L900 100L1080 170L1260 80L1440 130V260H0Z"></path>
+        </svg>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-10 md:pb-32">
+        <p class="eyebrow mb-6 text-brass-bright" data-hero-line style="opacity:0">
+          Eastern Shore &middot; Est. 2019
+        </p>
+        <h1 class="font-display text-balance text-[15vw] leading-[0.95] text-cream md:text-[8.5vw] lg:text-[7rem]">
+          <span class="block overflow-hidden">
+            <span class="block" data-hero-line style="opacity:0">A house</span>
+          </span>
+          <span class="block overflow-hidden">
+            <span class="block italic text-brass-bright" data-hero-line style="opacity:0">on the water,</span>
+          </span>
+          <span class="block overflow-hidden">
+            <span class="block" data-hero-line style="opacity:0">lit for the evening.</span>
+          </span>
+        </h1>
+        <div class="mt-10 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+          <p class="max-w-md text-cream-dim" data-hero-line style="opacity:0">
+            Twelve rooms, a dining room that runs on the season, and a dock
+            that stays lit past midnight. Forty minutes from the airport,
+            a world away from your inbox.
+          </p>
+          <a
+            href="/contact"
+            class="eyebrow shrink-0 rounded-full bg-brass-bright px-8 py-4 text-ink transition-transform hover:scale-105"
+            data-hero-line
+            style="opacity:0"
+          >
+            Check Availability
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO STATEMENT -->
+    <section class="relative border-t border-ink-line/60 bg-ink px-6 py-28 md:px-10 md:py-40">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow mb-8 text-brass-bright" data-reveal>The Short Version</p>
+        <p class="font-display text-balance text-3xl leading-snug text-cream md:text-5xl" data-reveal>
+          We are not a resort. We are a house that happens to have twelve
+          spare rooms, a kitchen that takes dinner seriously, and a bar
+          that doesn't rush you toward the door.
+        </p>
+      </div>
+    </section>
+
+    <!-- AMBIENT NARRATIVE -->
+    <section class="relative">
+      <div class="grid md:grid-cols-2">
+        <div class="sticky top-0 hidden h-screen items-center justify-center border-r border-ink-line/60 md:flex">
+          <div class="px-10">
+            <p class="eyebrow mb-4 text-brass-bright">Four Ways to Stay Awhile</p>
+            <p class="font-display text-3xl text-cream-dim">
+              The building was a boathouse before it was a hotel. You can
+              still tell, if you know where to look.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          {narrative.map((block) => (
+            <div
+              data-ambient={block.ambient}
+              class="flex min-h-[85vh] flex-col justify-center border-b border-ink-line/60 px-6 py-16 md:px-16"
+            >
+              <p class="eyebrow mb-4 text-brass-bright" data-reveal>{block.eyebrow}</p>
+              <h3 class="font-display mb-6 text-4xl text-cream md:text-5xl" data-reveal>
+                {block.title}
+              </h3>
+              <p class="max-w-md text-cream-dim" data-reveal>{block.copy}</p>
+              <a
+                href={block.href}
+                class="eyebrow mt-8 inline-flex w-fit items-center gap-2 text-brass-bright transition-colors hover:text-cream"
+                data-reveal
+              >
+                {block.cta}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="relative border-y border-ink-line/60 bg-ink-soft/40 px-6 py-20 md:px-10">
+      <div class="mx-auto grid max-w-[1400px] grid-cols-2 gap-10 md:grid-cols-4">
+        {stats.map((s) => (
+          <div data-reveal data-reveal-group="stats">
+            <p class="font-display text-5xl text-brass-bright md:text-6xl">
+              <span data-count-to={s.to}>0</span>{s.suffix}
+            </p>
+            <p class="eyebrow mt-3 text-cream-dim">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="relative px-6 py-28 md:px-10 md:py-36">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <svg width="32" height="24" viewBox="0 0 32 24" fill="none" class="mx-auto mb-8 text-brass-dim">
+          <path d="M0 24V14.4C0 6.4 4.8 1.2 12 0L13.6 3.6C8.8 4.8 6.4 7.6 6.4 12H12V24H0ZM18.4 24V14.4C18.4 6.4 23.2 1.2 30.4 0L32 3.6C27.2 4.8 24.8 7.6 24.8 12H30.4V24H18.4Z" fill="currentColor"></path>
+        </svg>
+        <p class="font-display text-balance text-2xl leading-relaxed text-cream md:text-3xl">
+          We came for one night on the way somewhere else. We stayed three,
+          missed a connecting flight, and did not regret it once.
+        </p>
+        <p class="eyebrow mt-8 text-cream-dim">A Guest, Room 7, October</p>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="relative overflow-hidden border-t border-ink-line/60 bg-char px-6 py-28 text-center md:px-10 md:py-36">
+      <p class="eyebrow mb-6 text-brass-bright" data-reveal>Reservations</p>
+      <h2 class="font-display text-balance text-4xl text-cream md:text-6xl" data-reveal>
+        There are twelve rooms.<br />Most weekends, fewer are free.
+      </h2>
+      <a
+        href="/contact"
+        class="eyebrow mt-10 inline-block rounded-full bg-brass-bright px-10 py-4 text-ink transition-transform hover:scale-105"
+        data-reveal
+      >
+        Check Availability
+      </a>
+    </section>
+  </div>
+
+  <style>
+    #ambient-backdrop {
+      background:
+        radial-gradient(
+          ellipse 80% 50% at 50% -10%,
+          color-mix(in srgb, #f2c98a calc((1 - var(--ambient, 0)) * 40%), transparent),
+          transparent
+        ),
+        linear-gradient(
+          180deg,
+          color-mix(in srgb, #2a3f33 calc(100% - var(--ambient, 0) * 40%), #0a0f0c calc(var(--ambient, 0) * 40%)) 0%,
+          var(--color-ink) 60%
+        );
+      transition: background 0.6s ease-out;
+    }
+  </style>
+
+  <script>
+    import {
+      initReveal,
+      initHeroIntro,
+      initAmbientScroll,
+      initParallax,
+      initCounters,
+    } from "../scripts/animations.js";
+
+    document.documentElement.style.setProperty("--ambient", "0");
+    initHeroIntro();
+    initReveal();
+    initAmbientScroll();
+    initParallax();
+    initCounters();
+  </script>
+</Layout>

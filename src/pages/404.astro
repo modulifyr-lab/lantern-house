@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page Not Found">
+  <section class="flex min-h-[80svh] flex-col items-center justify-center px-6 text-center">
+    <p class="eyebrow mb-6 text-brass-bright" data-hero-line style="opacity:0">404</p>
+    <h1 class="font-display text-balance text-4xl text-cream md:text-6xl" data-hero-line style="opacity:0">
+      There's no room by that name.
+    </h1>
+    <p class="mt-6 max-w-md text-cream-dim" data-hero-line style="opacity:0">
+      Whatever you were looking for isn't at this address. It might be
+      further down the shore.
+    </p>
+    <a href="/" class="eyebrow mt-10 inline-block rounded-full bg-brass-bright px-8 py-4 text-ink transition-transform hover:scale-105" data-hero-line style="opacity:0">
+      Back to the House
+    </a>
+  </section>
+
+  <script>
+    import { initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+  </script>
+</Layout>

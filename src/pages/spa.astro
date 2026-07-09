@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const treatments = [
+  { name: "Deep Tissue, 60 min", price: 150 },
+  { name: "Deep Tissue, 90 min", price: 205 },
+  { name: "Hot Stone, 75 min", price: 180 },
+  { name: "Sauna + Cold Plunge, self-guided", price: 35 },
+  { name: "Sauna + Cold Plunge, with attendant", price: 55 },
+];
+---
+
+<Layout title="Spa & Wellness" description="A single treatment room, a sauna built into the old boat shed, and a cold plunge guests either love or avoid entirely.">
+  <PageHeader
+    eyebrow="Any Hour"
+    title="One room. On purpose."
+    lede="We considered building out a full spa wing and decided against it. One treatment room, booked one guest at a time, plus a sauna and cold plunge that don't require an appointment at all."
+  />
+
+  <section class="border-b border-ink-line/60 px-6 py-20 md:px-10">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-2 md:items-center">
+      <div class="order-2 aspect-[4/5] rounded-2xl md:order-1" style="background: radial-gradient(120% 100% at 30% 70%, #2f4a4a, var(--color-ink) 75%);" data-reveal></div>
+      <div class="order-1 md:order-2">
+        <p class="eyebrow mb-5 text-brass-bright" data-reveal>The Boat Shed</p>
+        <p class="font-display text-balance text-3xl leading-snug text-cream md:text-4xl" data-reveal>
+          The sauna sits in what used to store the boathouse's rowboats.
+          The cold plunge is fed straight from the lake.
+        </p>
+        <p class="mt-7 max-w-md text-cream-dim" data-reveal>
+          It's unheated, untreated, and colder than most guests expect on
+          the first try. We keep towels warm by the door and don't judge
+          anyone who lasts eleven seconds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-ink-line/60 px-6 py-20 md:px-10">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow mb-10 text-brass-bright" data-reveal>Treatments & Rates</p>
+      <ul class="flex flex-col gap-5">
+        {treatments.map((t) => (
+          <li class="flex items-baseline justify-between border-b border-ink-line/60 pb-5" data-reveal data-reveal-group="treatments">
+            <span class="text-cream">{t.name}</span>
+            <span class="eyebrow text-brass-bright">${t.price}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-xs leading-relaxed text-cream-dim/60" data-reveal>
+        House guests receive priority booking; treatments open to the
+        public based on availability, generally weekday afternoons.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 py-20 text-center md:px-10">
+    <p class="font-display text-balance mx-auto max-w-2xl text-2xl text-cream md:text-3xl" data-reveal>
+      One therapist, one room, booked a few days out most weeks.
+    </p>
+    <a href="/contact" class="eyebrow mt-8 inline-block rounded-full bg-brass-bright px-8 py-4 text-ink transition-transform hover:scale-105" data-reveal>
+      Request a Treatment
+    </a>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

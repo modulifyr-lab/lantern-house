@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const offers = [
+  {
+    name: "Shoulder Season, Three Nights",
+    window: "Now through the end of the month",
+    copy: "Book three consecutive nights in the off-season and the third is on the house. Applies to any room type, subject to availability.",
+    tag: "Save 33%",
+  },
+  {
+    name: "Dinner & Room",
+    window: "Ongoing, any night but Tuesday",
+    copy: "One night in any room plus the six-course tasting menu for two, paired wines included, bundled below the à la carte total.",
+    tag: "Bundle",
+  },
+  {
+    name: "Midweek Spa Stay",
+    window: "Sunday – Thursday",
+    copy: "A night in the Pine or Boathouse Room with a 75-minute treatment included. Weekday afternoons only, while the treatment room is quietest.",
+    tag: "Includes Spa",
+  },
+];
+---
+
+<Layout title="Offers" description="Current seasonal offers at Lantern House — shoulder season rates, dinner bundles, and midweek spa stays.">
+  <PageHeader
+    eyebrow="Right Now"
+    title="What's on offer this season."
+    lede="We keep this list short and change it a few times a year, rather than running a dozen offers at once."
+  />
+
+  <section class="px-6 py-20 md:px-10">
+    <div class="mx-auto flex max-w-4xl flex-col gap-6">
+      {offers.map((offer) => (
+        <article data-reveal data-reveal-group="offers" class="grid gap-6 rounded-2xl border border-ink-line bg-ink-soft/40 p-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <div class="mb-3 flex items-center gap-3">
+              <span class="eyebrow rounded-full border border-brass-dim px-3 py-1 text-brass-bright">{offer.tag}</span>
+              <span class="eyebrow text-cream-dim/70">{offer.window}</span>
+            </div>
+            <h2 class="font-display text-2xl text-cream">{offer.name}</h2>
+            <p class="mt-3 max-w-lg text-sm leading-relaxed text-cream-dim">{offer.copy}</p>
+          </div>
+          <a href="/contact" class="eyebrow shrink-0 rounded-full bg-brass-bright px-7 py-3.5 text-center text-ink transition-transform hover:scale-105">
+            Inquire
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="mx-auto mt-14 max-w-4xl text-center text-xs text-cream-dim/60" data-reveal>
+      Offers can't be combined with each other or with existing
+      reservations. Blackout dates apply around major holidays and full
+      property buyouts.
+    </p>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

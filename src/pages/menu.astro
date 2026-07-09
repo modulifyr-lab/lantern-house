@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const courses = [
+  { n: "I", name: "Cold Water Oyster, Green Apple, Elderflower", note: "Local, half-shell, served on ice" },
+  { n: "II", name: "Charred Leek, Brown Butter, Trout Roe", note: "From the farm nine miles north" },
+  { n: "III", name: "Handmade Pasta, Lake Perch, Brown Sage", note: "Changes weekly with the catch" },
+  { n: "IV", name: "Dry-Aged Duck, Charred Plum, Jus", note: "Aged twelve days in-house" },
+  { n: "V", name: "Aged Cheese, Honeycomb, Rye Crisp", note: "From the same nine-mile radius" },
+  { n: "VI", name: "Brown Butter Custard, Late-Season Berries", note: "The one dish that never leaves the menu" },
+];
+
+const barSnacks = [
+  { name: "Smoked Trout Toast", price: 14 },
+  { name: "Marinated Olives, Citrus, Chili", price: 9 },
+  { name: "Wood-Fired Flatbread, Whipped Ricotta", price: 16 },
+  { name: "Beef Tartare, Rye, Quail Egg", price: 19 },
+];
+---
+
+<Layout title="Menu" description="This week's six-course tasting menu at Lantern House, plus the bar snack list served nightly.">
+  <PageHeader
+    eyebrow="This Week's Menu"
+    title="Six courses. One sequence."
+    lede="Written on the walk-in door most Sunday nights and held for the week unless the boats bring in something better. Pricing below reflects the current week."
+  />
+
+  <section class="border-b border-ink-line/60 px-6 py-16 md:px-10">
+    <div class="mx-auto max-w-3xl">
+      <div class="flex items-baseline justify-between border-b border-ink-line pb-6" data-reveal>
+        <p class="font-display text-2xl text-cream">Tasting Menu</p>
+        <p class="eyebrow text-brass-bright">$135 per person</p>
+      </div>
+      <p class="mt-4 text-sm text-cream-dim" data-reveal>
+        Optional wine pairing, six pours &mdash; $85. Non-alcoholic pairing
+        available on request, no charge difference.
+      </p>
+
+      <ol class="mt-12 flex flex-col gap-10">
+        {courses.map((c) => (
+          <li class="flex gap-6" data-reveal data-reveal-group="courses">
+            <span class="font-display shrink-0 text-2xl text-brass-dim">{c.n}</span>
+            <div class="border-b border-ink-line/60 pb-8">
+              <p class="font-display text-xl text-cream md:text-2xl">{c.name}</p>
+              <p class="eyebrow mt-2 text-cream-dim/70">{c.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-4 text-xs leading-relaxed text-cream-dim/60" data-reveal>
+        A note on substitutions: the menu is built as one sequence and we
+        can't swap individual courses. We accommodate documented allergies
+        and dietary restrictions in full &mdash; just tell us when you
+        reserve.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 py-16 md:px-10">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow mb-2 text-brass-bright" data-reveal>At the Bar</p>
+      <p class="font-display mb-10 text-2xl text-cream" data-reveal>Snacks, served nightly from 5 to close</p>
+      <ul class="flex flex-col gap-5">
+        {barSnacks.map((item) => (
+          <li class="flex items-baseline justify-between border-b border-ink-line/60 pb-5" data-reveal data-reveal-group="snacks">
+            <span class="text-cream">{item.name}</span>
+            <span class="eyebrow text-brass-bright">${item.price}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/bar" class="eyebrow mt-8 inline-flex items-center gap-2 text-brass-bright transition-colors hover:text-cream" data-reveal>
+        Full drink list at the Bar <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

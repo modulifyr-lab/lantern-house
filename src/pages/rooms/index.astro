@@ -1,0 +1,113 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+const rooms = [
+  {
+    name: "The Pine Room",
+    slug: null,
+    facing: "Forest-facing",
+    size: "280 sq ft",
+    beds: "1 Queen",
+    price: 195,
+    hue: "#3a4a3e",
+    copy: "Ground floor, closest to the trailhead. A window seat looks straight into the pines — good for reading, better for napping.",
+  },
+  {
+    name: "The Boathouse Room",
+    slug: null,
+    facing: "Water-facing",
+    size: "310 sq ft",
+    beds: "1 King",
+    price: 220,
+    hue: "#2f4a4a",
+    copy: "Where the old boat slips used to be. You can hear the water from the bed, and the dock is a thirty-second walk.",
+  },
+  {
+    name: "The Canopy Suite",
+    slug: "the-canopy-suite",
+    facing: "Water & tree-facing",
+    size: "480 sq ft",
+    beds: "1 King + Sitting Room",
+    price: 340,
+    hue: "#4a3a2f",
+    copy: "Top floor, vaulted ceiling, and a soaking tub positioned for the sunset. The room most guests ask to return to.",
+  },
+  {
+    name: "The Dock House",
+    slug: null,
+    facing: "Standalone cottage",
+    size: "620 sq ft",
+    beds: "2 Queen",
+    price: 410,
+    hue: "#3a3a4a",
+    copy: "A separate cottage steps from the water, with its own small kitchen and a firepit. Sleeps four comfortably.",
+  },
+];
+---
+
+<Layout title="Rooms & Suites" description="Twelve rooms at Lantern House, four types, each facing either the water or the pines.">
+  <PageHeader
+    eyebrow="Stay"
+    title="Twelve rooms. No two alike."
+    lede="Every room was renovated from what the boathouse already had — original beams where they'd hold, new plumbing where they wouldn't. Rates shown are per night, before tax, and shift slightly with the season."
+  />
+
+  <section class="px-6 py-16 md:px-10 md:py-24">
+    <div class="mx-auto grid max-w-[1400px] gap-8 md:grid-cols-2">
+      {rooms.map((room) => (
+        <article
+          data-reveal
+          class="group overflow-hidden rounded-2xl border border-ink-line bg-ink-soft/40 transition-colors hover:border-brass-dim"
+        >
+          <div
+            class="relative flex h-64 items-end overflow-hidden p-6"
+            style={`background: radial-gradient(120% 100% at 20% 0%, ${room.hue}, var(--color-ink) 75%);`}
+          >
+            <div class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style="background: radial-gradient(60% 60% at 80% 20%, rgba(212,180,124,0.18), transparent 70%);"></div>
+            <p class="eyebrow relative z-10 text-cream-dim">{room.facing}</p>
+          </div>
+          <div class="p-7">
+            <div class="flex items-start justify-between gap-4">
+              <h2 class="font-display text-2xl text-cream">{room.name}</h2>
+              <p class="eyebrow shrink-0 whitespace-nowrap text-brass-bright">
+                ${room.price}<span class="text-cream-dim">/night</span>
+              </p>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-cream-dim">{room.copy}</p>
+            <div class="eyebrow mt-6 flex gap-6 text-cream-dim/70">
+              <span>{room.size}</span>
+              <span>{room.beds}</span>
+            </div>
+            <div class="mt-7 flex items-center gap-6">
+              {room.slug ? (
+                <a href={`/rooms/${room.slug}`} class="eyebrow text-brass-bright transition-colors hover:text-cream">
+                  Room details &rarr;
+                </a>
+              ) : null}
+              <a href="/contact" class="eyebrow text-cream-dim transition-colors hover:text-cream">
+                Check availability
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-ink-line/60 px-6 py-20 text-center md:px-10">
+    <p class="font-display text-balance mx-auto max-w-2xl text-2xl text-cream-dim md:text-3xl" data-reveal>
+      Booking on Lantern House currently runs by phone and email — a
+      deliberate choice, not a missing feature.
+    </p>
+    <a href="/contact" class="eyebrow mt-8 inline-block rounded-full border border-brass-dim px-8 py-3.5 text-brass-bright transition-colors hover:border-brass-bright hover:bg-brass-bright/10" data-reveal>
+      Get in touch
+    </a>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

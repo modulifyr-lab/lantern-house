@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const facts = [
+  { label: "Address", value: "4 Shoreline Row, Eastern Bank" },
+  { label: "Phone", value: "+1 (555) 014-2209" },
+  { label: "Email", value: "stay@lanternhouse.example" },
+  { label: "Front Desk", value: "7:00 AM – 11:00 PM daily" },
+];
+---
+
+<Layout title="Contact & Reservations" description="Reach the front desk at Lantern House by phone, email, or the inquiry form below.">
+  <PageHeader
+    eyebrow="Get in Touch"
+    title="Booking runs by phone and email."
+    lede="A deliberate choice, not a missing feature — with twelve rooms, someone answering the phone can tell you more than a calendar grid ever will."
+  />
+
+  <section class="px-6 pb-28 md:px-10">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-[1fr_1.3fr]">
+      <div data-reveal>
+        <p class="eyebrow mb-6 text-brass-bright">Reach Us Directly</p>
+        <dl class="flex flex-col gap-5">
+          {facts.map((f) => (
+            <div class="border-b border-ink-line/60 pb-5">
+              <dt class="eyebrow text-cream-dim/70">{f.label}</dt>
+              <dd class="mt-1.5 text-cream">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="mt-10 aspect-square rounded-2xl" style="background: radial-gradient(120% 100% at 30% 20%, #2f4a4a, var(--color-ink) 80%);">
+          <div class="flex h-full items-center justify-center">
+            <p class="eyebrow text-cream-dim/60">Eastern Shore, Map on Request</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <p class="eyebrow mb-6 text-brass-bright">Send an Inquiry</p>
+        <form id="inquiry-form" class="flex flex-col gap-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="flex flex-col gap-2">
+              <span class="eyebrow text-cream-dim/70">Name</span>
+              <input required type="text" name="name" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright" />
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="eyebrow text-cream-dim/70">Email</span>
+              <input required type="email" name="email" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright" />
+            </label>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="flex flex-col gap-2">
+              <span class="eyebrow text-cream-dim/70">Arrival</span>
+              <input type="date" name="arrival" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright" />
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="eyebrow text-cream-dim/70">Departure</span>
+              <input type="date" name="departure" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright" />
+            </label>
+          </div>
+          <label class="flex flex-col gap-2">
+            <span class="eyebrow text-cream-dim/70">Room Interest</span>
+            <select name="room" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright">
+              <option>No preference</option>
+              <option>The Pine Room</option>
+              <option>The Boathouse Room</option>
+              <option>The Canopy Suite</option>
+              <option>The Dock House</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="eyebrow text-cream-dim/70">Message</span>
+            <textarea name="message" rows="4" class="rounded-lg border border-ink-line bg-ink-soft/60 px-4 py-3 text-cream outline-none transition-colors focus:border-brass-bright"></textarea>
+          </label>
+          <button type="submit" class="eyebrow mt-2 rounded-full bg-brass-bright px-8 py-4 text-ink transition-transform hover:scale-[1.02]">
+            Send Inquiry
+          </button>
+        </form>
+
+        <p id="form-note" class="mt-4 hidden text-sm text-sage"></p>
+
+        <p class="font-mono mt-10 border-t border-ink-line/60 pt-6 text-xs leading-relaxed text-cream-dim/50">
+          Demo note — this form is static and does not send data anywhere,
+          consistent with the Launch Kit tier. Live availability, booking,
+          and payment handling are part of Modulifyr's Automation Layer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+
+    const form = document.getElementById("inquiry-form");
+    const note = document.getElementById("form-note");
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!note) return;
+      note.textContent =
+        "This is a static demo — in a live build, this inquiry would reach the front desk.";
+      note.classList.remove("hidden");
+      (form as HTMLFormElement).reset();
+    });
+  </script>
+</Layout>

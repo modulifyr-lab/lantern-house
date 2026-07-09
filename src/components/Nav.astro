@@ -1,0 +1,127 @@
+---
+const links = [
+  { href: "/rooms", label: "Stay" },
+  { href: "/restaurant", label: "Dine" },
+  { href: "/spa", label: "Spa" },
+  { href: "/events", label: "Events" },
+  { href: "/journal", label: "Journal" },
+];
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-500"
+  data-solid="false"
+>
+  <div
+    class="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10"
+  >
+    <a href="/" class="group flex items-center gap-3">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" class="shrink-0">
+        <path
+          d="M14 3C14 3 8 9.5 8 15.5C8 19.09 10.69 22 14 22C17.31 22 20 19.09 20 15.5C20 9.5 14 3 14 3Z"
+          stroke="currentColor"
+          stroke-width="1.3"
+          class="text-brass-bright"
+        ></path>
+        <circle cx="14" cy="15.5" r="2.2" fill="currentColor" class="text-brass-bright"></circle>
+      </svg>
+      <span class="font-display text-lg tracking-wide text-cream">Lantern House</span>
+    </a>
+
+    <nav class="hidden items-center gap-9 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="eyebrow relative text-cream-dim transition-colors hover:text-cream after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-brass-bright after:transition-all after:duration-300 hover:after:w-full"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a
+        href="/contact"
+        class="eyebrow hidden rounded-full border border-brass-dim px-5 py-2.5 text-brass-bright transition-colors hover:border-brass-bright hover:bg-brass-bright/10 md:inline-block"
+      >
+        Reserve
+      </a>
+      <button
+        id="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        class="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+      >
+        <span class="h-px w-6 bg-cream transition-all" id="bar1"></span>
+        <span class="h-px w-6 bg-cream transition-all" id="bar2"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden flex-col justify-center bg-ink px-8"
+>
+  <nav class="flex flex-col gap-6">
+    {
+      links.concat([
+        { href: "/about", label: "Our Story" },
+        { href: "/gallery", label: "Gallery" },
+        { href: "/offers", label: "Offers" },
+        { href: "/contact", label: "Contact" },
+      ]).map((link) => (
+        <a href={link.href} class="font-display text-4xl text-cream">
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<style>
+  header[data-solid="true"] {
+    background-color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-ink-line);
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-nav");
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const bar1 = document.getElementById("bar1");
+  const bar2 = document.getElementById("bar2");
+
+  const onScroll = () => {
+    if (!header) return;
+    header.dataset.solid = window.scrollY > 40 ? "true" : "false";
+  };
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  let open = false;
+  toggle?.addEventListener("click", () => {
+    open = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu?.classList.toggle("hidden", !open);
+    menu?.classList.toggle("flex", open);
+    bar1?.style.setProperty("transform", open ? "translateY(3.5px) rotate(45deg)" : "none");
+    bar2?.style.setProperty("transform", open ? "translateY(-3.5px) rotate(-45deg)" : "none");
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+
+  menu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      open = false;
+      toggle?.setAttribute("aria-expanded", "false");
+      menu.classList.add("hidden");
+      menu.classList.remove("flex");
+      document.body.style.overflow = "";
+    })
+  );
+</script>

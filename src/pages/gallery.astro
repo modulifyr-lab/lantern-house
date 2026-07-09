@@ -1,0 +1,98 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const items = [
+  { cat: "Rooms", label: "The Canopy Suite, morning light", hue: "#4a3a2f", tall: true },
+  { cat: "Dining", label: "The pass, five minutes before service", hue: "#5a3a2a", tall: false },
+  { cat: "Grounds", label: "The dock, looking east", hue: "#2f4a4a", tall: false },
+  { cat: "Rooms", label: "The Boathouse Room, window seat", hue: "#2f4a4a", tall: false },
+  { cat: "Dining", label: "Course III, lake perch", hue: "#4a3a2f", tall: true },
+  { cat: "Events", label: "A dock ceremony, late September", hue: "#3a4a3e", tall: false },
+  { cat: "Grounds", label: "The boat shed, before sunrise", hue: "#3a3a4a", tall: false },
+  { cat: "Rooms", label: "The Pine Room, forest side", hue: "#3a4a3e", tall: false },
+  { cat: "Dining", label: "The dining room, half full", hue: "#5a3a2a", tall: true },
+  { cat: "Events", label: "Full buyout, lawn reception", hue: "#4a3a2f", tall: false },
+  { cat: "Grounds", label: "The lantern dock at night", hue: "#0a0f0c", tall: false },
+  { cat: "Rooms", label: "The Dock House, exterior", hue: "#2f4a4a", tall: true },
+];
+
+const filters = ["All", "Rooms", "Dining", "Grounds", "Events"];
+---
+
+<Layout title="Gallery" description="A look at Lantern House — the rooms, the dining room, the grounds, and the events held here.">
+  <PageHeader
+    eyebrow="A Look Around"
+    title="The house, in pieces."
+    lede="No stock photography, no styled shoots beyond what the light gave us that day."
+  />
+
+  <section class="px-6 pb-24 md:px-10">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="mb-10 flex flex-wrap gap-3" data-reveal>
+        {filters.map((f, i) => (
+          <button
+            class="filter-btn eyebrow rounded-full border px-5 py-2.5 transition-colors"
+            data-filter={f}
+            data-active={i === 0 ? "true" : "false"}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      <div id="gallery-grid" class="columns-1 gap-5 sm:columns-2 lg:columns-3">
+        {items.map((item) => (
+          <div
+            class="gallery-item mb-5 break-inside-avoid overflow-hidden rounded-2xl"
+            data-cat={item.cat}
+            data-reveal
+          >
+            <div
+              class={`group relative flex items-end p-6 transition-transform duration-500 hover:scale-[1.02] ${item.tall ? "h-96" : "h-64"}`}
+              style={`background: radial-gradient(120% 100% at 25% 15%, ${item.hue}, var(--color-ink) 80%);`}
+            >
+              <p class="eyebrow relative z-10 text-cream-dim opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {item.label}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .filter-btn {
+      border-color: var(--color-ink-line);
+      color: var(--color-cream-dim);
+    }
+    .filter-btn[data-active="true"] {
+      border-color: var(--color-brass-bright);
+      color: var(--color-brass-bright);
+      background: color-mix(in srgb, var(--color-brass-bright) 10%, transparent);
+    }
+  </style>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".gallery-item");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => (b.dataset.active = "false"));
+        btn.dataset.active = "true";
+        const filter = btn.getAttribute("data-filter");
+
+        items.forEach((item) => {
+          const match = filter === "All" || item.getAttribute("data-cat") === filter;
+          item.style.display = match ? "" : "none";
+        });
+      });
+    });
+  </script>
+</Layout>

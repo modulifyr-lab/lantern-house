@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const timeline = [
+  { year: "1962", copy: "Built as a working boathouse, storing rowboats and small craft for the lake's east shore." },
+  { year: "2001", copy: "Closed after the marina consolidated its operations further north." },
+  { year: "2017", copy: "Purchased, mostly derelict, by the current owners." },
+  { year: "2019", copy: "Reopened as Lantern House — twelve rooms, one dining room." },
+  { year: "2023", copy: "The boat shed converted into the sauna and cold plunge." },
+];
+---
+
+<Layout title="Our Story" description="Lantern House was a working boathouse before it was a hotel — the story of how it became one.">
+  <PageHeader
+    eyebrow="Our Story"
+    title="It was a boathouse first."
+    lede="For thirty-nine years this building stored rowboats. It sat empty for sixteen more. What it is now took about two."
+  />
+
+  <section class="border-b border-ink-line/60 px-6 py-20 md:px-10">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-2 md:items-center">
+      <div data-reveal>
+        <p class="font-display text-balance text-2xl leading-relaxed text-cream md:text-3xl">
+          We didn't set out to build a hotel. We set out to fix a
+          building we liked, and the hotel is what paid for it.
+        </p>
+        <p class="mt-8 max-w-lg text-cream-dim">
+          The east shore had one working boathouse for most of the
+          twentieth century, storing whatever the lake's residents
+          weren't using that week. It closed in 2001 when the marina
+          consolidated further north, and sat mostly untouched until we
+          found it in 2017 — roof intact, beams solid, everything else
+          gone.
+        </p>
+        <p class="mt-5 max-w-lg text-cream-dim">
+          The renovation kept what the building already did well and
+          replaced what it never did at all. The beams stayed. The
+          plumbing didn't. Twelve rooms fit where the boat slips used to
+          be, and the loft where nets were once mended became the dining
+          room.
+        </p>
+      </div>
+      <div class="aspect-[4/5] rounded-2xl" style="background: radial-gradient(120% 100% at 25% 20%, #2f4a4a, var(--color-ink) 80%);" data-reveal></div>
+    </div>
+  </section>
+
+  <section class="border-b border-ink-line/60 px-6 py-20 md:px-10">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow mb-12 text-brass-bright" data-reveal>A Short Timeline</p>
+      <ol class="flex flex-col gap-8">
+        {timeline.map((t) => (
+          <li class="flex gap-8 border-b border-ink-line/60 pb-8 last:border-none" data-reveal data-reveal-group="timeline">
+            <span class="font-display w-20 shrink-0 text-xl text-brass-bright">{t.year}</span>
+            <p class="text-cream-dim">{t.copy}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="px-6 py-20 md:px-10">
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <p class="font-display text-balance text-2xl leading-relaxed text-cream md:text-3xl">
+        We still store a rowboat by the dock. It isn't for guests &mdash;
+        it's just there, the way it always was.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

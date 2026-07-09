@@ -1,0 +1,99 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const amenities = [
+  "Soaking tub, positioned for the sunset",
+  "Vaulted ceiling with exposed original beams",
+  "Wood-burning stove",
+  "Private sitting room with daybed",
+  "Water and forest views from every window",
+  "Turndown service with the tasting menu's dessert course",
+];
+
+const details = [
+  { label: "Size", value: "480 sq ft" },
+  { label: "Floor", value: "Top (3rd)" },
+  { label: "Beds", value: "1 King + Daybed" },
+  { label: "Occupancy", value: "2 Adults" },
+  { label: "Rate", value: "$340 / night" },
+  { label: "Minimum stay", value: "2 nights, weekends" },
+];
+---
+
+<Layout title="The Canopy Suite" description="The top-floor suite at Lantern House — vaulted ceiling, soaking tub, and a private sitting room facing the water.">
+  <section class="relative flex min-h-[70svh] items-end overflow-hidden border-b border-ink-line/60 pt-32">
+    <div class="absolute inset-0" style="background: radial-gradient(90% 70% at 30% 10%, #4a3a2f, var(--color-ink) 70%);"></div>
+    <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-16 md:px-10">
+      <a href="/rooms" class="eyebrow text-cream-dim transition-colors hover:text-cream" data-hero-line style="opacity:0">&larr; All rooms</a>
+      <h1 class="font-display text-balance mt-6 text-6xl text-cream md:text-8xl" data-hero-line style="opacity:0">
+        The Canopy Suite
+      </h1>
+      <p class="eyebrow mt-5 text-brass-bright" data-hero-line style="opacity:0">Top Floor &middot; Water & Tree-Facing</p>
+    </div>
+  </section>
+
+  <section class="px-6 py-20 md:px-10 md:py-28">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p class="font-display text-balance text-2xl leading-relaxed text-cream md:text-3xl" data-reveal>
+          The Canopy Suite is the room most guests ask to return to — and
+          the one we can least often give them, since it's usually already
+          held.
+        </p>
+        <p class="mt-8 max-w-xl text-cream-dim" data-reveal>
+          It sits directly under the original roofline, which is why the
+          ceiling still shows the beams the boathouse was built with in
+          1962. We kept them. Everything else — the tub, the stove, the
+          floors — is new, fitted to the old shape of the room rather than
+          the other way around.
+        </p>
+        <p class="mt-5 max-w-xl text-cream-dim" data-reveal>
+          The sitting room is small on purpose. It's meant for one more
+          coffee before the day starts, not a second living room. The
+          soaking tub sits under the west window, which is the entire
+          reason it's positioned there — the light around six in the
+          evening is worth planning a room around.
+        </p>
+
+        <div class="mt-14">
+          <p class="eyebrow mb-6 text-brass-bright" data-reveal>In the Room</p>
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {amenities.map((item) => (
+              <li class="flex items-start gap-3 text-sm text-cream-dim" data-reveal data-reveal-group="amenities">
+                <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brass-bright"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="h-fit rounded-2xl border border-ink-line bg-ink-soft/40 p-8 md:sticky md:top-32" data-reveal>
+        <p class="eyebrow mb-6 text-brass-bright">Details</p>
+        <dl class="flex flex-col gap-4">
+          {details.map((d) => (
+            <div class="flex items-center justify-between border-b border-ink-line/60 pb-4 last:border-none last:pb-0">
+              <dt class="text-sm text-cream-dim">{d.label}</dt>
+              <dd class="eyebrow text-cream">{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          href="/contact"
+          class="eyebrow mt-8 block rounded-full bg-brass-bright px-6 py-4 text-center text-ink transition-transform hover:scale-[1.02]"
+        >
+          Check Availability
+        </a>
+        <p class="mt-4 text-center text-xs text-cream-dim/60">
+          Booking runs by phone or email — see Contact.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+const posts = [
+  {
+    slug: "slow-mornings",
+    title: "What a Slow Morning at Lantern House Actually Looks Like",
+    excerpt: "Coffee at six, the dock empty until eight, and why we never built a rush into the schedule.",
+    date: "March 2026",
+    hue: "#3a4a3e",
+  },
+  {
+    slug: null,
+    title: "Nine Miles: Mapping Where Our Ingredients Actually Come From",
+    excerpt: "Four boats, two farms, and one very persistent forager, all within a nine-mile radius of the kitchen door.",
+    date: "February 2026",
+    hue: "#4a3a2f",
+  },
+  {
+    slug: null,
+    title: "The Beams We Kept, and the Ones We Couldn't",
+    excerpt: "A short account of what survived the 2018 renovation and what didn't make it past inspection.",
+    date: "January 2026",
+    hue: "#2f4a4a",
+  },
+  {
+    slug: null,
+    title: "Why the Dining Room Only Seats Twenty-Six",
+    excerpt: "The math behind the room, and the one night we tried twenty-eight.",
+    date: "November 2025",
+    hue: "#3a3a4a",
+  },
+];
+---
+
+<Layout title="Journal" description="Notes from Lantern House — on the kitchen, the building, and the shore it sits on.">
+  <PageHeader
+    eyebrow="Journal"
+    title="Notes from the house."
+    lede="Occasional, unscheduled, and usually written by whoever had something worth saying that week."
+  />
+
+  <section class="px-6 py-16 md:px-10 md:py-24">
+    <div class="mx-auto grid max-w-[1400px] gap-8 md:grid-cols-2">
+      {posts.map((post) => {
+        const Tag = post.slug ? "a" : "div";
+        return (
+          <Tag
+            href={post.slug ? `/journal/${post.slug}` : undefined}
+            data-reveal
+            class="group block overflow-hidden rounded-2xl border border-ink-line bg-ink-soft/40 transition-colors hover:border-brass-dim"
+          >
+            <div
+              class="h-56"
+              style={`background: radial-gradient(120% 100% at 25% 20%, ${post.hue}, var(--color-ink) 80%);`}
+            ></div>
+            <div class="p-7">
+              <p class="eyebrow text-cream-dim/70">{post.date}</p>
+              <h2 class="font-display mt-3 text-xl text-cream group-hover:text-brass-bright transition-colors">
+                {post.title}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-cream-dim">{post.excerpt}</p>
+              {post.slug && (
+                <p class="eyebrow mt-5 text-brass-bright">Read the note &rarr;</p>
+              )}
+            </div>
+          </Tag>
+        );
+      })}
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../../scripts/animations.js";
+    initHeroIntro();
+    initReveal();
+  </script>
+</Layout>

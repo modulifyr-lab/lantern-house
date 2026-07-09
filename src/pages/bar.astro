@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const drinks = [
+  { name: "Dock Light", desc: "Rye, amaro, orange oil, smoked salt rim", price: 17 },
+  { name: "Low Tide", desc: "Gin, elderflower, cucumber, soda", price: 15 },
+  { name: "The Boathouse Sour", desc: "Bourbon, lemon, egg white, angostura", price: 16 },
+  { name: "Late Pine", desc: "Mezcal, grapefruit, rosemary, chili salt", price: 17 },
+  { name: "Still Water", desc: "Non-alcoholic — clarified pear, thyme, soda", price: 11 },
+];
+---
+
+<Layout title="Bar & Dock" description="Low light, a short drink list, and a dock that stretches out over the water. Best after nine.">
+  <section class="relative flex min-h-[75svh] items-end overflow-hidden border-b border-ink-line/60 pt-32">
+    <div class="absolute inset-0" style="background: radial-gradient(70% 60% at 70% 90%, rgba(212,180,124,0.16), transparent 60%), linear-gradient(180deg, #0a0f0c 0%, #131f1a 100%);"></div>
+    <div class="absolute right-[8%] top-[30%] h-2 w-2 rounded-full bg-brass-bright opacity-0" id="lantern-1" style="box-shadow: 0 0 18px 6px rgba(212,180,124,0.5);"></div>
+    <div class="absolute right-[22%] top-[45%] h-1.5 w-1.5 rounded-full bg-brass-bright opacity-0" id="lantern-2" style="box-shadow: 0 0 14px 5px rgba(212,180,124,0.4);"></div>
+    <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-20 md:px-10">
+      <p class="eyebrow mb-5 text-brass-bright" data-hero-line style="opacity:0">Open Nightly &middot; 5 PM &mdash; Close</p>
+      <h1 class="font-display text-balance text-6xl text-cream md:text-8xl" data-hero-line style="opacity:0">
+        Best after nine.
+      </h1>
+      <p class="mt-6 max-w-lg text-cream-dim" data-hero-line style="opacity:0">
+        A short bar, a shorter list, and a dock lit with the same brass
+        lanterns that gave the house its name. No cover, no dress code.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-ink-line/60 px-6 py-20 md:px-10">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow mb-10 text-brass-bright" data-reveal>The List</p>
+      <ul class="flex flex-col gap-7">
+        {drinks.map((d) => (
+          <li class="flex items-start justify-between gap-6 border-b border-ink-line/60 pb-7" data-reveal data-reveal-group="drinks">
+            <div>
+              <p class="font-display text-xl text-cream">{d.name}</p>
+              <p class="mt-2 text-sm text-cream-dim">{d.desc}</p>
+            </div>
+            <p class="eyebrow shrink-0 text-brass-bright">${d.price}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-6 py-20 md:px-10">
+    <div class="mx-auto grid max-w-[1400px] gap-16 md:grid-cols-2 md:items-center">
+      <div data-reveal>
+        <p class="eyebrow mb-5 text-brass-bright">The Dock</p>
+        <p class="font-display text-balance text-3xl leading-snug text-cream md:text-4xl">
+          Sixteen lanterns, one long table, and no last call before
+          midnight on weekends.
+        </p>
+        <p class="mt-7 max-w-md text-cream-dim">
+          The dock seats about twenty, first-come, weather permitting.
+          Blankets are stacked at the door in October, and nobody's ever
+          had to ask twice.
+        </p>
+      </div>
+      <div class="aspect-[4/3] rounded-2xl" style="background: radial-gradient(120% 100% at 70% 30%, #2a3f33, var(--color-char) 75%);" data-reveal></div>
+    </div>
+  </section>
+
+  <script>
+    import { initReveal, initHeroIntro } from "../scripts/animations.js";
+    import { gsap } from "gsap";
+
+    initHeroIntro();
+    initReveal();
+
+    gsap.to(["#lantern-1", "#lantern-2"], {
+      opacity: 1,
+      duration: 2,
+      delay: 0.6,
+      stagger: 0.4,
+      ease: "power1.inOut",
+      yoyo: true,
+      repeat: -1,
+      repeatDelay: 1.2,
+    });
+  </script>
+</Layout>
